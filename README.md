@@ -96,7 +96,7 @@ Installation :
 À la première synchronisation, les neuf listes sont créées dans Google
 Tasks avec les tâches par défaut. Les listes existantes sont reconnues
 par leur titre exact : ne pas les renommer. La synchronisation se fait au
-chargement, toutes les 5 minutes, à la reprise de la tablette et avec le
+chargement, chaque minute tant que l'écran est affiché, à la reprise de la tablette et avec le
 bouton « Synchroniser ». Hors ligne, la dernière version reçue reste
 affichée et les coches de Maman sont envoyées au retour du réseau.
 Après une modification de `Code.gs`, utiliser « Gérer les déploiements »

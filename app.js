@@ -340,7 +340,7 @@
     window.addEventListener("online", function () { autoSync(true); });
     window.addEventListener("focus", function () { autoSync(false); });
     document.addEventListener("visibilitychange", function () { if (!document.hidden) { autoSync(false); } });
-    window.setInterval(function () { if (!document.hidden) { autoSync(true); } }, 5 * 60000);
+    window.setInterval(function () { if (!document.hidden) { autoSync(true); } }, 60000);
     autoSync(true);
   }
   if (offlineSupported) {
