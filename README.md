@@ -12,9 +12,10 @@ comptes Google Workspace.
 1. Le site est publié par **GitHub Pages** depuis la branche `main` du
    dépôt `nanou439-coder/tableau-familial` : chaque `git push` met en ligne
    la nouvelle version sur <https://nanou439-coder.github.io/tableau-familial/>
-   (en une à deux minutes). Penser à incrémenter `CACHE` dans
-   [sw.js](./sw.js) à chaque modification. Le dépôt est public : ne jamais y
-   mettre la clé Google Tasks.
+   (en une à deux minutes) via le workflow
+   [pages.yml](./.github/workflows/pages.yml), qui donne automatiquement une
+   nouvelle version au cache hors ligne (`CACHE` dans [sw.js](./sw.js)).
+   Le dépôt est public : ne jamais y mettre la clé Google Tasks.
 2. Ouvrir l'adresse sur la tablette avec une connexion active. Attendre
    « Prêt hors ligne », puis vérifier en mode avion après rechargement.
 3. Utiliser « Installer l'application » dans un navigateur compatible,
@@ -87,8 +88,7 @@ Installation :
    l'accès (Google affiche « application non vérifiée » : c'est votre
    propre script, choisir « Paramètres avancés » puis continuer).
 5. Copier l'URL se terminant par `/exec` dans `googleTasks.url` de
-   [config.js](./config.js), puis incrémenter `CACHE` dans
-   [sw.js](./sw.js) et publier.
+   [config.js](./config.js), puis publier.
 6. Sur la tablette, appuyer sur « Connecter Google Tasks » et saisir la
    clé. Elle est enregistrée uniquement sur cet appareil, jamais dans le
    site publié. Le bouton réapparaît si la clé est refusée.
@@ -132,8 +132,9 @@ n'est implémenté. Ajuster la veille selon les réglages de la tablette.
 
 ## Mises à jour
 
-Après modification des ressources, incrémenter `CACHE` dans
-[sw.js](./sw.js), puis publier tous les fichiers de la version ensemble.
+Publier par `git push` : la publication remplace `CACHE` dans
+[sw.js](./sw.js) par l'identifiant du commit. Pour un autre hébergement,
+incrémenter `CACHE` à la main et publier tous les fichiers ensemble.
 Servir `sw.js` avec revalidation (`Cache-Control: no-cache` recommandé).
 Une mise à jour attend l'appui sur « Installer la mise à jour » ou la
 fermeture des anciennes fenêtres. Les coches locales sont conservées.

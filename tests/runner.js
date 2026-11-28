@@ -200,7 +200,8 @@
     await until(function () { return doc.getElementById("connection").textContent.indexOf("Prêt hors ligne") !== -1; }, "Cache hors ligne non prêt");
     var registration = await win.navigator.serviceWorker.ready;
     assert(registration.active !== null, "Service worker actif");
-    var cache = await caches.open("family-shell-v21");
+    var cacheName = (await caches.keys()).filter(function (key) { return key.indexOf("family-shell-") === 0; })[0];
+    var cache = await caches.open(cacheName);
     var urls = await cache.keys();
     assert(urls.length === 13, "Treize ressources du socle précachées");
     var total = 0;
