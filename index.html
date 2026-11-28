@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#414750">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>Notre maison</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="config.js"></script>
+  <script defer src="state.js"></script>
+  <script defer src="sync.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="header">
+    <div class="heading">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 9-8 9 8M5 10v11h14V10M10 21v-7h4v7M16 4V2"/></svg>
+        </span>
+        <span><strong>Notre maison.</strong><small>Chacun son rythme, ensemble au quotidien.</small></span>
+      </div>
+      <span id="today"></span>
+    </div>
+  </header>
+  <main>
+    <p id="error" class="notice error" role="alert" hidden></p>
+    <p id="capability" class="notice" hidden></p>
+    <nav id="profiles" aria-label="Choisir un profil"></nav>
+    <section class="hero" aria-labelledby="welcome">
+      <div class="hero-copy">
+        <h2 id="welcome"></h2>
+        <p id="subtitle"></p>
+        <div class="overall-progress">
+          <span id="overall-count" aria-live="polite"></span>
+          <div id="overall-track" class="overall-track" role="progressbar" aria-label="Progression du tableau" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0">
+            <div id="overall-bar" class="overall-bar"></div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-art">
+        <img id="profile-avatar" class="hero-portrait" alt="">
+      </div>
+    </section>
+    <div class="board-heading"><h2 id="board-title"></h2></div>
+    <div id="sections" class="sections"></div>
+    <div class="reset-area"><button id="reset" type="button"><span class="button-icon" aria-hidden="true"></span><span>Recommencer ma journée</span></button></div>
+    <footer class="toolbar">
+      <p id="connection" role="status"></p>
+      <p id="sync-status" role="status" hidden></p>
+      <button id="sync" type="button" hidden>Synchroniser</button>
+      <button id="connect" type="button" hidden>Connecter Google Tasks</button>
+      <button id="fullscreen" type="button" hidden>Plein écran</button>
+      <button id="update" type="button" hidden>Installer la mise à jour</button>
+    </footer>
+  </main>
+  <noscript><p class="notice">Activez JavaScript pour afficher les routines et enregistrer les coches.</p></noscript>
+</body>
+</html>
