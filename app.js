@@ -151,6 +151,12 @@
     result.appendChild(note);
     return result;
   }
+  function floatHeart(label) {
+    var heart = node("span", "heart", "♥");
+    heart.setAttribute("aria-hidden", "true");
+    window.setTimeout(function () { heart.remove(); }, 1100);
+    label.appendChild(heart);
+  }
   function card(section) {
     var id = section.id;
     var items = section.items;
@@ -194,6 +200,7 @@
           try { tasksSync.setCompleted(section.listKey, item.id, selected); }
           catch (cause) { input.checked = !selected; error("Cette tâche n'existe plus dans Google Tasks. Synchronisez pour actualiser la liste.", cause); return; }
           label.className = "task" + (selected ? " done" : "");
+          if (selected) { floatHeart(label); }
           updateProgress();
           updateOverallProgress();
           updateSyncStatus();
@@ -204,7 +211,7 @@
         checks()[input.dataset.task] = selected;
         persist();
         if (rolled) { render(); }
-        else { label.className = "task" + (selected ? " done" : ""); updateProgress(); updateOverallProgress(); }
+        else { label.className = "task" + (selected ? " done" : ""); if (selected) { floatHeart(label); } updateProgress(); updateOverallProgress(); }
       });
       label.appendChild(input);
       label.appendChild(node("span", "", item.text));

@@ -49,12 +49,19 @@ main { max-width: 1200px; padding: 20px 24px; margin: auto; }
 .progress { flex: 0 0 auto; margin: 0; color: #59636f; font-size: 12px; font-weight: 700; white-space: nowrap; }
 .progress-track { height: 6px; background: #eceef0; }
 .tasks { display: grid; gap: 6px; list-style: none; margin: 0; padding: 0; }
-.task { display: flex; min-height: 56px; align-items: center; gap: 12px; padding: 10px 12px; border: 1px solid transparent; border-radius: 12px; background: #f5f6f7; cursor: pointer; touch-action: manipulation; overflow-wrap: anywhere; transition: background-color .15s ease, border-color .15s ease; }
+.task { position: relative; display: flex; min-height: 56px; align-items: center; gap: 12px; padding: 10px 12px; border: 1px solid transparent; border-radius: 12px; background: #f5f6f7; cursor: pointer; touch-action: manipulation; overflow-wrap: anywhere; transition: background-color .15s ease, border-color .15s ease; }
 .task:hover { border-color: #cbd0d7; }
 .task input { width: 22px; height: 22px; flex: 0 0 22px; margin: 0; accent-color: var(--theme-accent); cursor: pointer; }
 .task span { font-size: 14px; font-weight: 600; line-height: 1.4; }
 .task.done { border-color: var(--theme-border); background: var(--theme-pale); color: var(--theme-accent); }
 .task.done span { text-decoration: line-through; }
+.heart { position: absolute; left: 14px; top: 50%; color: #e5566d; font-size: 22px; line-height: 1; pointer-events: none; animation: heart-float 1s ease-out forwards; }
+@keyframes heart-float {
+  0% { opacity: 0; transform: translateY(-50%) scale(.5); }
+  20% { opacity: 1; transform: translateY(-90%) scale(1.15); }
+  100% { opacity: 0; transform: translate(10px, -280%) scale(.9); }
+}
+@media (prefers-reduced-motion: reduce) { .heart { display: none; } }
 .keep-note { padding: 15px; border: 1px dashed #cbd0d7; border-radius: 16px; background: #f5f6f7; }
 .keep-note p { margin: 8px 0 0; color: #59636f; font-size: 14px; line-height: 1.6; }
 .keep-badge { display: inline-block; padding: 5px 10px; border-radius: 999px; background: var(--theme-pale); color: var(--theme-accent); font-size: 12px; font-weight: 800; }
